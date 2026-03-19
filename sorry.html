@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beni Affet Lütfen 🌸</title>
+    <style>
+        :root {
+            --soft-pink: #fce4ec;
+            --deep-pink: #f06292;
+            --white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #fff0f3;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(240, 98, 146, 0.2);
+            text-align: center;
+            position: relative;
+            width: 350px;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* CSS KEDİ */
+        .cat {
+            position: relative;
+            width: 100px;
+            height: 80px;
+            background: var(--soft-pink);
+            margin-bottom: 20px;
+            border-radius: 40px 40px 30px 30px;
+            transition: transform 0.3s;
+        }
+
+        .ear {
+            position: absolute;
+            top: -10px;
+            width: 30px;
+            height: 30px;
+            background: var(--soft-pink);
+            border-radius: 5px;
+        }
+        .ear.left { left: 5px; transform: rotate(-15deg); }
+        .ear.right { right: 5px; transform: rotate(15deg); }
+
+        .eye {
+            position: absolute;
+            top: 30px;
+            width: 10px;
+            height: 10px;
+            background: #444;
+            border-radius: 50%;
+            animation: blink 3s infinite;
+        }
+        .eye.left { left: 28px; }
+        .eye.right { right: 28px; }
+
+        .mouth {
+            position: absolute;
+            top: 45px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 8px;
+            border: 2px solid #444;
+            border-top: none;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .sad-mouth {
+            border-bottom: none;
+            border-top: 2px solid #444;
+            border-radius: 10px 10px 0 0;
+            top: 52px;
+        }
+
+        @keyframes blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+
+        h1 {
+            color: var(--deep-pink);
+            font-size: 22px;
+            margin-bottom: 30px;
+            pointer-events: none;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px; /* Butonlar arası boşluk */
+            width: 100%;
+            height: 60px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn {
+            background-color: var(--deep-pink);
+            color: white;
+            box-shadow: 0 4px 15px rgba(240, 98, 146, 0.3);
+        }
+
+        #noBtn {
+            background-color: #f0f0f0;
+            color: #888;
+            z-index: 100;
+            white-space: nowrap;
+            /* İlk başta flex içinde duracak, kaçarken fixed olacak */
+        }
+
+        #extraMessage {
+            color: var(--deep-pink);
+            font-size: 14px;
+            margin-top: 20px;
+            font-weight: bold;
+            height: 20px;
+        }
+
+        .heart-rain {
+            position: absolute;
+            font-size: 25px;
+            pointer-events: none;
+            animation: fall 3s linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="cat" id="catBody">
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+            <div class="eye left" id="eyeL"></div>
+            <div class="eye right" id="eyeR"></div>
+            <div id="mouth" class="mouth sad-mouth"></div>
+        </div>
+        <h1 id="title">Özür dilerim... <br>Beni affeder misin?</h1>
+        
+        <div class="btn-container">
+            <button id="yesBtn">Evet</button>
+            <button id="noBtn">Hayır</button>
+        </div>
+        <div id="extraMessage"></div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mouth = document.getElementById('mouth');
+        const title = document.getElementById('title');
+        const message = document.getElementById('extraMessage');
+        const catBody = document.getElementById('catBody');
+
+        let scaleValue = 1;
+        let isMoving = false;
+
+        // Hayır Butonu Kaçış Algoritması
+        document.addEventListener('mousemove', (e) => {
+            const btnRect = noBtn.getBoundingClientRect();
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+
+            // Buton merkezi
+            const btnCenterX = btnRect.left + btnRect.width / 2;
+            const btnCenterY = btnRect.top + btnRect.height / 2;
+
+            // Mouse ile buton arasındaki mesafe
+            const distance = Math.hypot(mouseX - btnCenterX, mouseY - btnCenterY);
+
+            // Yakınlık eşiği (85px)
+            if (distance < 85) {
+                if (!isMoving) {
+                    noBtn.style.position = 'fixed';
+                    isMoving = true;
+                }
+
+                const angle = Math.atan2(btnCenterY - mouseY, btnCenterX - mouseX);
+                const moveDist = 120; // Kaçma hızı
+
+                let newX = btnCenterX + Math.cos(angle) * moveDist;
+                let newY = btnCenterY + Math.sin(angle) * moveDist;
+
+                // Ekran sınırlarını kontrol et
+                const padding = 50;
+                if (newX < padding) newX = window.innerWidth - padding;
+                if (newX > window.innerWidth - padding) newX = padding;
+                if (newY < padding) newY = 100;
+                if (newY > window.innerHeight - padding) newY = window.innerHeight - 100;
+
+                noBtn.style.left = `${newX - btnRect.width / 2}px`;
+                noBtn.style.top = `${newY - btnRect.height / 2}px`;
+            }
+        });
+
+        // Hayır'a basılırsa
+        noBtn.addEventListener('click', () => {
+            message.innerText = "Amaaa nolur afffett çok pişmanım! 🥺";
+            scaleValue -= 0.15;
+            noBtn.style.transform = `scale(${scaleValue})`;
+            if(scaleValue < 0.4) {
+                noBtn.style.display = 'none';
+            }
+        });
+
+        // Evet'e basılırsa
+        yesBtn.addEventListener('click', () => {
+            title.innerHTML = "Yaşasın! ❤️<br>Seni çok seviyorum!";
+            mouth.classList.remove('sad-mouth');
+            catBody.style.transform = "scale(1.2)";
+            noBtn.style.display = 'none';
+            yesBtn.style.display = 'none';
+            message.innerText = "";
+            
+            // Gözleri mutlu yap
+            document.getElementById('eyeL').style.height = "5px";
+            document.getElementById('eyeR').style.height = "5px";
+
+            setInterval(createHeart, 150);
+        });
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = ['❤️', '💖', '💗', '🌸'][Math.floor(Math.random() * 4)];
+            heart.className = 'heart-rain';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-20px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
