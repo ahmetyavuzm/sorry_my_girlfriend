@@ -4,6 +4,12 @@ Bu proje, sevdiğiniz birinden tatlı ve eğlenceli bir yolla özür dilemek iç
 
 "Hayır" seçeneğini her tıkladığında kedi daha çok üzülür, butonlar yer değiştirir ve sonunda "Evet"ten başka seçenek kalmaz! ❤️
 
+## 🔗 Canlı Önizleme
+Projeyi buraya tıklayarak tarayıcınızda görüntüleyebilirsiniz: 
+👉 **[https://sorry-my-girlfriend.vercel.app/](https://sorry-my-girlfriend.vercel.app/)**
+
+---
+
 ## ✨ Özellikler
 
 - **Aşamalı Hikaye:** 5 farklı aşamadan oluşan dinamik içerik ve mesajlar.
@@ -15,11 +21,10 @@ Bu proje, sevdiğiniz birinden tatlı ve eğlenceli bir yolla özür dilemek iç
 
 ## 🚀 Hızlı Başlangıç
 
-Projeyi çalıştırmak için herhangi bir kurulum yapmanıza gerek yoktur:
+Projeyi yerelde çalıştırmak için:
 
 1. Bu depoyu indirin veya kodları kopyalayın.
 2. `index.html` dosyasını herhangi bir modern tarayıcıda (Chrome, Safari, Edge vb.) açın.
-3. Affedilmenin tadını çıkarın! 🍭
 
 ## 📂 Dosya Yapısı
 
@@ -41,6 +46,6 @@ const CONFIG = {
         noBtnMoveDistance: 200, // Butonun kaçış mesafesi
     },
     final: {
-        text: "Sen harika birisin! ❤️", // Final mesajı
+        text: "Beni Affedeceğini Biliyordum! ❤️", // Final mesajı
     }
 };
