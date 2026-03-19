@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -55,8 +56,16 @@
             background: var(--soft-pink);
             border-radius: 5px;
         }
-        .ear.left { left: 5px; transform: rotate(-15deg); }
-        .ear.right { right: 5px; transform: rotate(15deg); }
+
+        .ear.left {
+            left: 5px;
+            transform: rotate(-15deg);
+        }
+
+        .ear.right {
+            right: 5px;
+            transform: rotate(15deg);
+        }
 
         .eye {
             position: absolute;
@@ -67,8 +76,14 @@
             border-radius: 50%;
             animation: blink 3s infinite;
         }
-        .eye.left { left: 28px; }
-        .eye.right { right: 28px; }
+
+        .eye.left {
+            left: 28px;
+        }
+
+        .eye.right {
+            right: 28px;
+        }
 
         .mouth {
             position: absolute;
@@ -90,8 +105,16 @@
         }
 
         @keyframes blink {
-            0%, 90%, 100% { transform: scaleY(1); }
-            95% { transform: scaleY(0.1); }
+
+            0%,
+            90%,
+            100% {
+                transform: scaleY(1);
+            }
+
+            95% {
+                transform: scaleY(0.1);
+            }
         }
 
         h1 {
@@ -105,7 +128,8 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 30px; /* Butonlar arası boşluk */
+            gap: 30px;
+            /* Butonlar arası boşluk */
             width: 100%;
             height: 60px;
             position: relative;
@@ -132,7 +156,10 @@
             color: #888;
             z-index: 100;
             white-space: nowrap;
-            /* İlk başta flex içinde duracak, kaçarken fixed olacak */
+            position: absolute;
+            /* Statik duruştan kurtulması için */
+            transition: left 0.3s ease-out, top 0.3s ease-out, transform 0.2s;
+            /* Süzülme efekti burada */
         }
 
         #extraMessage {
@@ -152,10 +179,14 @@
         }
 
         @keyframes fall {
-            to { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
         }
     </style>
 </head>
+
 <body>
 
     <div class="card">
@@ -167,7 +198,7 @@
             <div id="mouth" class="mouth sad-mouth"></div>
         </div>
         <h1 id="title">Özür dilerim... <br>Beni affeder misin?</h1>
-        
+
         <div class="btn-container">
             <button id="yesBtn">Evet</button>
             <button id="noBtn">Hayır</button>
@@ -185,39 +216,34 @@
 
         let scaleValue = 1;
         let isMoving = false;
-
-        // Hayır Butonu Kaçış Algoritması
         document.addEventListener('mousemove', (e) => {
             const btnRect = noBtn.getBoundingClientRect();
             const mouseX = e.clientX;
             const mouseY = e.clientY;
 
-            // Buton merkezi
             const btnCenterX = btnRect.left + btnRect.width / 2;
             const btnCenterY = btnRect.top + btnRect.height / 2;
 
-            // Mouse ile buton arasındaki mesafe
             const distance = Math.hypot(mouseX - btnCenterX, mouseY - btnCenterY);
 
-            // Yakınlık eşiği (85px)
-            if (distance < 85) {
+            // Mouse 100px yaklaştığında kaçmaya başlar
+            if (distance < 100) {
                 if (!isMoving) {
                     noBtn.style.position = 'fixed';
                     isMoving = true;
                 }
 
+                // Mouse'un geldiği yönün tam tersine doğru bir hedef belirle
                 const angle = Math.atan2(btnCenterY - mouseY, btnCenterX - mouseX);
-                const moveDist = 120; // Kaçma hızı
+                const moveDist = 150; // Tek seferde kaçacağı mesafe
 
                 let newX = btnCenterX + Math.cos(angle) * moveDist;
                 let newY = btnCenterY + Math.sin(angle) * moveDist;
 
-                // Ekran sınırlarını kontrol et
-                const padding = 50;
-                if (newX < padding) newX = window.innerWidth - padding;
-                if (newX > window.innerWidth - padding) newX = padding;
-                if (newY < padding) newY = 100;
-                if (newY > window.innerHeight - padding) newY = window.innerHeight - 100;
+                // Ekran sınırlarından taşmaması için güvenli alan kontrolü
+                const padding = 60;
+                newX = Math.max(padding, Math.min(newX, window.innerWidth - padding));
+                newY = Math.max(padding, Math.min(newY, window.innerHeight - padding));
 
                 noBtn.style.left = `${newX - btnRect.width / 2}px`;
                 noBtn.style.top = `${newY - btnRect.height / 2}px`;
@@ -229,7 +255,7 @@
             message.innerText = "Amaaa nolur afffett çok pişmanım! 🥺";
             scaleValue -= 0.15;
             noBtn.style.transform = `scale(${scaleValue})`;
-            if(scaleValue < 0.4) {
+            if (scaleValue < 0.4) {
                 noBtn.style.display = 'none';
             }
         });
@@ -242,7 +268,7 @@
             noBtn.style.display = 'none';
             yesBtn.style.display = 'none';
             message.innerText = "";
-            
+
             // Gözleri mutlu yap
             document.getElementById('eyeL').style.height = "5px";
             document.getElementById('eyeR').style.height = "5px";
@@ -261,4 +287,5 @@
         }
     </script>
 </body>
+
 </html>
