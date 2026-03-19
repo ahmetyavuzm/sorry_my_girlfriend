@@ -8,44 +8,31 @@ document.addEventListener('DOMContentLoaded', () => {
     let stage = 1;
     let yesScale = 1;
     let noScale = 1;
+    let moveInterval;
 
-    // Hayır Butonu İşlemleri
-    noBtn.addEventListener('click', () => {
-        if (stage < 4) {
-            const currentConfig = CONFIG.stages[stage]; // Bir sonraki aşamanın konfigürasyonu
-            mainText.innerHTML = currentConfig.text;
+    // Mobil Cihaz Tespiti
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth < 768;
 
-            if (stage === 1) {
-                mouth.classList.add('sad-mouth');
-                cat.classList.add('extra-sad');
-            }
+    // 1. OTOMATİK KAÇIŞ (Sadece Mobil İçin Stage 4'te Çalışır)
+    function startAutoMove() {
+        if (moveInterval) return;
+        noBtn.style.position = 'fixed';
+        noBtn.style.transition = "all 0.6s ease-in-out";
 
-            if (stage >= 2) {
-                yesScale += 0.5;
-                noScale -= 0.2;
-                updateButtonScales();
-            }
+        moveInterval = setInterval(() => {
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+            const newX = Math.random() * (window.innerWidth - btnWidth - 40) + 20;
+            const newY = Math.random() * (window.innerHeight - btnHeight - 40) + 20;
 
-            if (stage === 3) {
-                noBtn.classList.add('run-away');
-            }
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+        }, 700);
+    }
 
-            stage++;
-        } else {
-            // Stage 4 ve sonrası (Büyüme aşaması)
-            stage++;
-            yesScale += 1.5;
-            updateButtonScales();
-
-            if (yesScale > 10) {
-                makeYesButtonFullscreen();
-            }
-        }
-    });
-
-    // Kaçma Mantığı
+    // 2. MASAÜSTÜ MOUSE TAKİBİ (Sadece PC İçin Stage 4'te Çalışır)
     document.addEventListener('mousemove', (e) => {
-        if (stage === 4) {
+        if (!isMobile && stage === 4) {
             const btnRect = noBtn.getBoundingClientRect();
             const distance = Math.hypot(
                 e.clientX - (btnRect.left + btnRect.width / 2),
@@ -61,45 +48,99 @@ document.addEventListener('DOMContentLoaded', () => {
                 let newX = e.clientX + Math.cos(angle) * CONFIG.settings.noBtnMoveDistance;
                 let newY = e.clientY + Math.sin(angle) * CONFIG.settings.noBtnMoveDistance;
 
-                // Sınır Kontrolü
                 newX = Math.max(50, Math.min(newX, window.innerWidth - 100));
                 newY = Math.max(50, Math.min(newY, window.innerHeight - 100));
 
+                noBtn.style.position = 'fixed';
                 noBtn.style.left = `${newX}px`;
                 noBtn.style.top = `${newY}px`;
             }
         }
     });
 
-    // Evet Butonu (Mutlu Son)
-    yesBtn.addEventListener('click', () => {
-        showFinalScreen();
+
+    noBtn.addEventListener('click', () => {
+        if (stage < 4) {
+            const currentConfig = CONFIG.stages[stage];
+            mainText.innerHTML = currentConfig.text;
+
+            if (stage === 1) {
+                mouth.classList.add('sad-mouth');
+                cat.classList.add('extra-sad');
+            }
+            if (stage >= 2) {
+                yesScale += 0.5;
+                noScale -= 0.2;
+                updateButtonScales();
+            }
+            if (stage === 3) {
+                // 1. Mevcut konumu al (Zıplamayı önlemek için)
+                const rect = noBtn.getBoundingClientRect();
+
+                // 2. Fixed moduna al ve konumunu sabitle
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = `${rect.left}px`;
+                noBtn.style.top = `${rect.top}px`;
+                noBtn.style.margin = '0';
+                noBtn.classList.add('run-away');
+
+                // 3. İLK KAÇIŞI TETİKLE (Kullanıcı daha hamle yapmadan)
+                setTimeout(() => {
+                    // Rastgele bir yöne ilk kaçış
+                    const randomAngle = Math.random() * Math.PI * 2;
+                    const moveDist = CONFIG.settings.noBtnMoveDistance;
+
+                    let firstX = rect.left + Math.cos(randomAngle) * moveDist;
+                    let firstY = rect.top + Math.sin(randomAngle) * moveDist;
+
+                    // Ekran sınırlarını koru
+                    firstX = Math.max(50, Math.min(firstX, window.innerWidth - 150));
+                    firstY = Math.max(50, Math.min(firstY, window.innerHeight - 100));
+
+                    noBtn.style.left = `${firstX}px`;
+                    noBtn.style.top = `${firstY}px`;
+
+                    // Eğer mobil ise otomatik hareketi bu kaçıştan sonra başlat
+                    if (isMobile) {
+                        setTimeout(startAutoMove, 600);
+                    }
+                }, 100); // 100ms gecikme ile ani bir "fırlama" etkisi yaratır
+            }
+            stage++;
+        } else {
+            stage++;
+            yesScale += 1.5;
+            updateButtonScales();
+            if (yesScale > 10) makeYesButtonFullscreen();
+        }
     });
 
-    // Yardımcı Fonksiyonlar
+    yesBtn.addEventListener('click', () => showFinalScreen());
+
+    // YARDIMCI FONKSİYONLAR
     function updateButtonScales() {
         yesBtn.style.transform = `scale(${yesScale})`;
         noBtn.style.transform = `scale(${noScale})`;
     }
 
     function makeYesButtonFullscreen() {
-        // Hayır butonunu tamamen ortadan kaldırıyoruz
+        if (moveInterval) clearInterval(moveInterval);
         noBtn.style.display = 'none';
-
         yesBtn.style.position = 'fixed';
         yesBtn.style.top = '0';
         yesBtn.style.left = '0';
         yesBtn.style.width = '100vw';
         yesBtn.style.height = '100vh';
         yesBtn.style.borderRadius = '0';
-        yesBtn.style.zIndex = '9999'; // En üstte olduğundan emin olalım
+        yesBtn.style.zIndex = '9999';
         yesBtn.style.fontSize = '50px';
         yesBtn.innerHTML = "EVET!";
     }
 
     function showFinalScreen() {
+        if (moveInterval) clearInterval(moveInterval);
         document.body.innerHTML = `
-            <div style="text-align:center; display:flex; flex-direction:column; align-items:center;">
+            <div style="text-align:center; display:flex; flex-direction:column; align-items:center; width:100%;">
                 <div class="cat happy-animation" style="background: var(--soft-pink) !important;">
                     <div class="ear left"></div>
                     <div class="ear right"></div>
@@ -107,7 +148,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="eye right" style="height:5px; border-radius:10px 10px 0 0; background:transparent; border:3px solid #444; border-bottom:none;"></div>
                     <div class="mouth" style="height:15px; width:25px; border-bottom:3px solid #444;"></div>
                 </div>
-                <h1 style="font-size:40px; color:${CONFIG.colors.textPrimary}; margin-top:20px;">
+                <h1 style="font-size:32px; color:${CONFIG.colors.textPrimary}; margin-top:20px; padding:0 20px;">
                     ${CONFIG.final.text}<br>
                     <span style="font-size:20px;">${CONFIG.final.subText}</span>
                 </h1>
@@ -118,8 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function createHeart() {
         const heart = document.createElement('div');
-        const symbols = CONFIG.settings.heartSymbols;
-        heart.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+        heart.innerHTML = CONFIG.settings.heartSymbols[Math.floor(Math.random() * CONFIG.settings.heartSymbols.length)];
         heart.className = 'heart-rain';
         heart.style.left = Math.random() * 100 + 'vw';
         heart.style.top = '-20px';
