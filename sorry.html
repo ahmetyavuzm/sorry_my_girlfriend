@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Beni Affet Lütfen 🌸</title>
+    <title>Lütfen Beni Affet... 🌸</title>
     <style>
         :root {
             --soft-pink: #fce4ec;
@@ -30,31 +30,35 @@
             box-shadow: 0 10px 30px rgba(240, 98, 146, 0.2);
             text-align: center;
             position: relative;
-            width: 350px;
-            z-index: 5;
+            width: 400px;
+            min-height: 450px;
+            z-index: 10;
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
+            transition: all 0.5s ease;
         }
 
-        /* CSS KEDİ */
+        /* CSS KEDİ VE DUYGULAR */
         .cat {
             position: relative;
-            width: 100px;
-            height: 80px;
+            width: 120px;
+            height: 90px;
             background: var(--soft-pink);
-            margin-bottom: 20px;
-            border-radius: 40px 40px 30px 30px;
-            transition: transform 0.3s;
+            margin-bottom: 30px;
+            border-radius: 50px 50px 35px 35px;
+            transition: all 0.5s ease;
         }
 
         .ear {
             position: absolute;
-            top: -10px;
-            width: 30px;
-            height: 30px;
+            top: -12px;
+            width: 35px;
+            height: 35px;
             background: var(--soft-pink);
-            border-radius: 5px;
+            border-radius: 8px;
+            transition: transform 0.5s;
         }
 
         .ear.left {
@@ -67,107 +71,103 @@
             transform: rotate(15deg);
         }
 
+        /* Üzgün kulaklar aşağı düşer */
+        .cat.extra-sad .ear.left {
+            transform: rotate(-45deg) translateY(10px);
+        }
+
+        .cat.extra-sad .ear.right {
+            transform: rotate(45deg) translateY(10px);
+        }
+
         .eye {
             position: absolute;
-            top: 30px;
-            width: 10px;
-            height: 10px;
+            top: 35px;
+            width: 12px;
+            height: 12px;
             background: #444;
             border-radius: 50%;
-            animation: blink 3s infinite;
+            transition: all 0.3s;
         }
 
         .eye.left {
-            left: 28px;
+            left: 30px;
         }
 
         .eye.right {
-            right: 28px;
+            right: 30px;
+        }
+
+        /* Ağlayan göz efekti */
+        .cat.extra-sad .eye {
+            height: 15px;
+            background: #5cace2;
+            /* Gözyaşı rengi gibi */
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
         }
 
         .mouth {
             position: absolute;
-            top: 45px;
+            top: 55px;
             left: 50%;
             transform: translateX(-50%);
-            width: 15px;
-            height: 8px;
+            width: 20px;
+            height: 10px;
             border: 2px solid #444;
             border-top: none;
-            border-radius: 0 0 10px 10px;
+            border-radius: 0 0 12px 12px;
+            transition: all 0.3s;
         }
 
         .sad-mouth {
             border-bottom: none;
             border-top: 2px solid #444;
-            border-radius: 10px 10px 0 0;
-            top: 52px;
-        }
-
-        @keyframes blink {
-
-            0%,
-            90%,
-            100% {
-                transform: scaleY(1);
-            }
-
-            95% {
-                transform: scaleY(0.1);
-            }
+            border-radius: 12px 12px 0 0;
+            top: 60px;
         }
 
         h1 {
             color: var(--deep-pink);
-            font-size: 22px;
+            font-size: 24px;
             margin-bottom: 30px;
-            pointer-events: none;
+            min-height: 60px;
         }
 
         .btn-container {
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 30px;
-            /* Butonlar arası boşluk */
+            gap: 20px;
             width: 100%;
-            height: 60px;
             position: relative;
         }
 
         button {
-            padding: 12px 28px;
+            padding: 12px 25px;
             border: none;
             border-radius: 50px;
             font-weight: bold;
             cursor: pointer;
-            font-size: 16px;
-            transition: transform 0.2s;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            white-space: nowrap;
         }
 
         #yesBtn {
             background-color: var(--deep-pink);
             color: white;
-            box-shadow: 0 4px 15px rgba(240, 98, 146, 0.3);
+            z-index: 1000;
         }
 
         #noBtn {
-            background-color: #f0f0f0;
-            color: #888;
-            z-index: 100;
-            white-space: nowrap;
-            position: absolute;
-            /* Statik duruştan kurtulması için */
-            transition: left 0.3s ease-out, top 0.3s ease-out, transform 0.2s;
-            /* Süzülme efekti burada */
+            background-color: #eee;
+            color: #777;
+            position: relative;
         }
 
-        #extraMessage {
-            color: var(--deep-pink);
-            font-size: 14px;
-            margin-top: 20px;
-            font-weight: bold;
-            height: 20px;
+        /* Kaçma efekti için yumuşak geçiş */
+        .run-away {
+            position: fixed !important;
+            transition: left 0.3s ease-out, top 0.3s ease-out !important;
         }
 
         .heart-rain {
@@ -175,7 +175,7 @@
             font-size: 25px;
             pointer-events: none;
             animation: fall 3s linear forwards;
-            z-index: 1;
+            z-index: 1001;
         }
 
         @keyframes fall {
@@ -189,90 +189,131 @@
 
 <body>
 
-    <div class="card">
-        <div class="cat" id="catBody">
+    <div class="card" id="mainCard">
+        <div class="cat" id="cat">
             <div class="ear left"></div>
             <div class="ear right"></div>
-            <div class="eye left" id="eyeL"></div>
-            <div class="eye right" id="eyeR"></div>
-            <div id="mouth" class="mouth sad-mouth"></div>
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+            <div id="mouth" class="mouth"></div>
         </div>
-        <h1 id="title">Özür dilerim... <br>Beni affeder misin?</h1>
+        <h1 id="text">Özür dilerim... <br>Beni affeder misin?</h1>
 
         <div class="btn-container">
             <button id="yesBtn">Evet</button>
             <button id="noBtn">Hayır</button>
         </div>
-        <div id="extraMessage"></div>
     </div>
 
     <script>
         const noBtn = document.getElementById('noBtn');
         const yesBtn = document.getElementById('yesBtn');
+        const cat = document.getElementById('cat');
         const mouth = document.getElementById('mouth');
-        const title = document.getElementById('title');
-        const message = document.getElementById('extraMessage');
-        const catBody = document.getElementById('catBody');
+        const text = document.getElementById('text');
 
-        let scaleValue = 1;
-        let isMoving = false;
-        document.addEventListener('mousemove', (e) => {
-            const btnRect = noBtn.getBoundingClientRect();
-            const mouseX = e.clientX;
-            const mouseY = e.clientY;
+        let stage = 1;
+        let yesScale = 1;
+        let noScale = 1;
 
-            const btnCenterX = btnRect.left + btnRect.width / 2;
-            const btnCenterY = btnRect.top + btnRect.height / 2;
-
-            const distance = Math.hypot(mouseX - btnCenterX, mouseY - btnCenterY);
-
-            // Mouse 100px yaklaştığında kaçmaya başlar
-            if (distance < 100) {
-                if (!isMoving) {
-                    noBtn.style.position = 'fixed';
-                    isMoving = true;
-                }
-
-                // Mouse'un geldiği yönün tam tersine doğru bir hedef belirle
-                const angle = Math.atan2(btnCenterY - mouseY, btnCenterX - mouseX);
-                const moveDist = 150; // Tek seferde kaçacağı mesafe
-
-                let newX = btnCenterX + Math.cos(angle) * moveDist;
-                let newY = btnCenterY + Math.sin(angle) * moveDist;
-
-                // Ekran sınırlarından taşmaması için güvenli alan kontrolü
-                const padding = 60;
-                newX = Math.max(padding, Math.min(newX, window.innerWidth - padding));
-                newY = Math.max(padding, Math.min(newY, window.innerHeight - padding));
-
-                noBtn.style.left = `${newX - btnRect.width / 2}px`;
-                noBtn.style.top = `${newY - btnRect.height / 2}px`;
-            }
-        });
-
-        // Hayır'a basılırsa
         noBtn.addEventListener('click', () => {
-            message.innerText = "Amaaa nolur afffett çok pişmanım! 🥺";
-            scaleValue -= 0.15;
-            noBtn.style.transform = `scale(${scaleValue})`;
-            if (scaleValue < 0.4) {
-                noBtn.style.display = 'none';
+            if (stage === 1) {
+                // Aşama 2: Daha üzgün kedi ve yazı değişimi
+                text.innerHTML = "Gerçekten mi? <br>Çok üzüldüm şu an...";
+                mouth.classList.add('sad-mouth');
+                cat.classList.add('extra-sad');
+                stage = 2;
+            }
+            else if (stage === 2) {
+                // Aşama 3: Evet büyür, hayır küçülür
+                text.innerHTML = "Lütfen bir daha düşün... <br>Bak kalbim kırılıyor.";
+                yesScale += 0.5;
+                noScale -= 0.2;
+                yesBtn.style.transform = `scale(${yesScale})`;
+                noBtn.style.transform = `scale(${noScale})`;
+                stage = 3;
+            }
+            else if (stage === 3) {
+                // Aşama 4: Kaçmaya başlar
+                text.innerHTML = "Tamam öyle olsun! <br>Yakalayabilirsen basarsın!";
+                yesScale += 0.5;
+                yesBtn.style.transform = `scale(${yesScale})`;
+                stage = 4;
+                noBtn.classList.add('run-away');
+            }
+            else if (stage >= 4) {
+                // Aşama 5: Sabitlenir ama Evet büyümeye devam eder
+                stage++;
+                yesScale += 1.5;
+                yesBtn.style.transform = `scale(${yesScale})`;
+
+                if (yesScale > 10) {
+                    // Ekranı tamamen kapla
+                    yesBtn.style.position = 'fixed';
+                    yesBtn.style.top = '0';
+                    yesBtn.style.left = '0';
+                    yesBtn.style.width = '100vw';
+                    yesBtn.style.height = '100vh';
+                    yesBtn.style.borderRadius = '0';
+                    yesBtn.style.fontSize = '50px';
+                    yesBtn.innerHTML = "EVET!";
+                }
             }
         });
 
-        // Evet'e basılırsa
+        // Kaçma Mantığı (Sadece 4. aşamada aktif)
+        document.addEventListener('mousemove', (e) => {
+            if (stage === 4) {
+                const btnRect = noBtn.getBoundingClientRect();
+                const distance = Math.hypot(e.clientX - (btnRect.left + btnRect.width / 2), e.clientY - (btnRect.top + btnRect.height / 2));
+
+                if (distance < 100) {
+                    const angle = Math.atan2((btnRect.top + btnRect.height / 2) - e.clientY, (btnRect.left + btnRect.width / 2) - e.clientX);
+                    let newX = e.clientX + Math.cos(angle) * 200;
+                    let newY = e.clientY + Math.sin(angle) * 200;
+
+                    // Sınır kontrolü
+                    newX = Math.max(50, Math.min(newX, window.innerWidth - 100));
+                    newY = Math.max(50, Math.min(newY, window.innerHeight - 100));
+
+                    noBtn.style.left = `${newX}px`;
+                    noBtn.style.top = `${newY}px`;
+                }
+            }
+        });
+
+        // Evet Butonu (Her zaman aynı mutlu son)
+        // Evet Butonu (Mutlu Son Ekranı)
         yesBtn.addEventListener('click', () => {
-            title.innerHTML = "Yaşasın! ❤️<br>Seni çok seviyorum!";
-            mouth.classList.remove('sad-mouth');
-            catBody.style.transform = "scale(1.2)";
-            noBtn.style.display = 'none';
-            yesBtn.style.display = 'none';
-            message.innerText = "";
+            // Ekranı temizle ve yeni stili ayarla
+            document.body.innerHTML = `
+        <div style="text-align:center; display:flex; flex-direction:column; align-items:center;">
+            <div class="cat happy-animation" id="finalCat">
+                <div class="ear left"></div>
+                <div class="ear right"></div>
+                <div class="eye left" style="height:5px; border-radius:10px 10px 0 0; background:transparent; border:3px solid #444; border-bottom:none;"></div>
+                <div class="eye right" style="height:5px; border-radius:10px 10px 0 0; background:transparent; border:3px solid #444; border-bottom:none;"></div>
+                <div class="mouth" style="height:15px; width:25px; border-bottom:3px solid #444;"></div>
+            </div>
+            <h1 style="font-size:40px; color:#d81b60; margin-top:20px;">Beni Affedeceğini Biliyordum! ❤️<br><span style="font-size:20px;">Dünyanın en mutlu insanıyım şu an!</span></h1>
+        </div>
+    `;
 
-            // Gözleri mutlu yap
-            document.getElementById('eyeL').style.height = "5px";
-            document.getElementById('eyeR').style.height = "5px";
+            // Zıplama animasyonu için stil ekle
+            const style = document.createElement('style');
+            style.innerHTML = `
+        .happy-animation {
+            animation: jump 0.5s infinite alternate ease-in-out;
+            background: #fce4ec !important;
+        }
+        @keyframes jump {
+            from { transform: translateY(0); }
+            to { transform: translateY(-20px); }
+        }
+    `;
+            document.head.appendChild(style);
 
+            // Kalp yağmurunu başlat
             setInterval(createHeart, 150);
         });
 
